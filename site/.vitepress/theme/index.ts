@@ -12,6 +12,7 @@ export default {
   Layout,
   enhanceApp({ app, router }) {
     app.component('AlgorithmWalkthrough', AlgorithmWalkthrough);
+    app.component('SqlPracticeCard', defineAsyncComponent(() => import('./SqlPracticeCard.vue')));
     app.component('DockerPracticeCard', defineAsyncComponent(() => import('./DockerPracticeCard.vue')));
     app.component('AgentEvaluationDemo', defineAsyncComponent(() => import('./evaluation/AgentEvaluationDemo.vue')));
     const loadLab = () => import('./pytorch/PyTorchLab.vue');

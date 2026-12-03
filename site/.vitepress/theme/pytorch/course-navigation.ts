@@ -10,6 +10,7 @@ export interface CourseSection {
   items: CatalogItem[];
   tasks: string[];
   entry?: string;
+  externalUrl?: string;
 }
 export interface CourseMap { sections: CourseSection[]; edges: [string, string][] }
 

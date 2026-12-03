@@ -4,7 +4,7 @@
 
 [开始阅读：Agent 基础与进阶](/notes/agent)　·　[浏览完整文档目录](/catalog)　·　[GitHub 仓库](https://github.com/agent-for-dummys/Agent-For-Dummies)
 
-[编程实战：PyTorch 与 Agent 从 0 到 1 →](/practice)
+[编程实战：Agent、PyTorch 与开发基础](/practice)　·　[SQL 官网练习](/practice?course=development&task=sql-external)
 
 ## 关于本站
 
@@ -47,6 +47,7 @@
 | 17 | [Linux](/notes/linux) | 终端、文件操作、权限、管道与运行排查。 |
 | 18 | [Git](/notes/git) | 提交、远端同步、分支管理与合并冲突。 |
 | 19 | [Docker](/notes/docker) | 镜像、容器、Dockerfile、数据卷与 Docker Compose。 |
+| 20 | [数据库与 SQL](/notes/sql) | 数据库基础、SQL 语法与练习题 |
 
 [查看完整文档目录 →](/catalog)
 

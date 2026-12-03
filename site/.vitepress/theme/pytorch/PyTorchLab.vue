@@ -2,6 +2,7 @@
 import {computed, KeepAlive, nextTick, onMounted, onUnmounted, ref} from 'vue';
 import pytorch from '../../../../oj/course.json';
 import agent from '../../../../oj/agent_course.json';
+import {sqlQuestions} from './sql-course';
 import DevelopmentWorkspace from './DevelopmentWorkspace.vue';
 import {developmentMap, dockerTasks, developmentTasks} from './docker-course';
 import CourseWorkspace from './CourseWorkspace.vue';
@@ -53,6 +54,13 @@ async function switchCourse(next: Track) {
   measure();
 }
 async function selectTarget(id: string) {
+  const external = currentMap.value.sections.find(section => section.entry === id && section.externalUrl);
+  const legacyQuestion = track.value === 'development' && sqlQuestions.find(question => question.id === id);
+  const destination = external?.externalUrl || (legacyQuestion ? legacyQuestion.url : undefined);
+  if (destination) {
+    window.location.assign(destination);
+    return;
+  }
   await prepareLearningPage();
   if (await workspace.value?.selectTarget(id) === false) return;
   mapOpen.value = false;
@@ -90,7 +98,13 @@ function practiceLink(event: MouseEvent) {
 }
 onMounted(async () => {
   const params = new URLSearchParams(location.search);
-  const requested = params.get('course');
+  const legacySql = params.get('course') === 'sql';
+  const legacyQuestion = sqlQuestions.find(question => question.id === params.get('task'));
+  if (legacySql || (params.get('course') === 'development' && legacyQuestion)) {
+    window.location.replace(legacyQuestion?.url || 'https://pgexercises.com/');
+    return;
+  }
+  const requested = legacySql ? 'development' : params.get('course');
   track.value = tracks.find(course => course === requested) ?? 'agent';
   measure();
   navObserver = new ResizeObserver(measure);
@@ -100,7 +114,7 @@ onMounted(async () => {
   document.addEventListener('keydown', key);
   document.addEventListener('click', practiceLink, true);
   const task = params.get('task');
-  if (track.value === 'development' && task && developmentTasks.some(entry => entry.id === task)) {
+  if (task && track.value === 'development' && (developmentTasks.some(entry => entry.id === task) || developmentMap.sections.some(section => section.entry === task && section.externalUrl))) {
     await nextTick();
     await selectTarget(task);
   }

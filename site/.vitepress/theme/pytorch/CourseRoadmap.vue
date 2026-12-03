@@ -10,7 +10,7 @@ const cardWidth=236,cardHeight=104;
 const storageKey={
  agent:'agent-roadmap-layout-v6',
  pytorch:'pytorch-roadmap-layout-v1',
- development:'development-roadmap-layout-v2',
+ development:'development-roadmap-layout-v3',
 }[props.track];
 const layout=props.map.sections;
 const initialPositions=()=>Object.fromEntries(layout.map(n=>[n.id,{x:n.x,y:n.y}]));
@@ -114,9 +114,9 @@ onUnmounted(()=>{window.removeEventListener('resize',fit);window.removeEventList
    <div class="map-world" :style="{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}">
     <svg class="map-edges" aria-hidden="true"><defs><marker id="mini-pi-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M1 1 L5 3.5 L1 6"/></marker></defs><path v-for="(path,i) in paths" :key="i" :d="path" class="map-link" marker-end="url(#mini-pi-arrow)"/></svg>
     <template v-for="node in nodes" :key="node.id">
-    <button v-if="node.entry" type="button" class="map-node" :class="{done:node.progress===1,'node-dragging':draggedNode===node.id}" :data-section="node.id" :style="{left:positions[node.id].x+'px',top:positions[node.id].y+'px'}" :aria-label="`${node.title}，已完成 ${node.count}/${node.tasks.length}，方向键移动，回车进入`" @click="click($event,node.id)" @keydown="nodeKey($event,node.id)">
+    <button v-if="node.entry" type="button" class="map-node" :class="{done:node.progress===1,'node-dragging':draggedNode===node.id}" :data-section="node.id" :style="{left:positions[node.id].x+'px',top:positions[node.id].y+'px'}" :aria-label="node.externalUrl ? `${node.title}，方向键移动，回车打开练习网站` : `${node.title}，已完成 ${node.count}/${node.tasks.length}，方向键移动，回车进入`" @click="click($event,node.id)" @keydown="nodeKey($event,node.id)">
      <span class="node-title">{{node.title}}</span>
-     <span class="node-progress" role="progressbar" :aria-label="node.title+'学习进度'" :aria-valuenow="node.count" :aria-valuemin="0" :aria-valuemax="node.tasks.length"><i :style="{width:node.progress*100+'%'}"/></span>
+     <span v-if="!node.externalUrl" class="node-progress" role="progressbar" :aria-label="node.title+'学习进度'" :aria-valuenow="node.count" :aria-valuemin="0" :aria-valuemax="node.tasks.length"><i :style="{width:node.progress*100+'%'}"/></span>
     </button>
     <div v-else class="map-node" :class="{'node-dragging':draggedNode===node.id}" :data-section="node.id" :style="{left:positions[node.id].x+'px',top:positions[node.id].y+'px'}">
      <span class="node-title">{{node.title}}</span>

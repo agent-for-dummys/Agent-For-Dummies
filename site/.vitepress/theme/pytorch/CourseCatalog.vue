@@ -63,7 +63,7 @@ onUnmounted(() => {
       <section v-for="section in groups" :key="section.id" class="catalog-group">
         <button type="button" class="catalog-section" :aria-expanded="expanded.includes(section.id)||!!search.trim()" :aria-controls="'catalog-'+section.id" @click="toggle(section.id)">
           <svg class="section-chevron" :class="{expanded: expanded.includes(section.id)||search.trim()}" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
-          <span>{{section.title}}</span><small>{{section.count}} / {{section.tasks.length}}</small>
+          <span>{{section.title}}</span><small v-if="!section.externalUrl">{{section.count}} / {{section.tasks.length}}</small>
         </button>
         <div v-if="expanded.includes(section.id)||search.trim()" :id="'catalog-'+section.id" class="catalog-items">
           <button v-for="item in section.matches" :key="item.id" type="button" class="catalog-item" :class="{active: state.selected===item.id}" :aria-current="state.selected===item.id?'page':undefined" @click="emit('select',item.id)">

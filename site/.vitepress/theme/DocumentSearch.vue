@@ -4,6 +4,7 @@ import MiniSearch from 'minisearch';
 import { useData, useRouter } from 'vitepress';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { highlight, rankArticles, type ArticleResult, type SectionHit } from './search-ranking';
+import { chapters } from '../../../scripts/catalog.mjs';
 
 const { theme, localeIndex } = useData();
 const router = useRouter();
@@ -150,7 +151,7 @@ onUnmounted(() => { window.removeEventListener('keydown', keyboard, true); if (o
           </a>
         </li>
       </ul>
-      <footer class="notebook-search-footer"><span>↑ ↓ 选择　↵ 打开</span><span aria-live="polite">{{ query.trim() ? `${results.length} 篇` : '12 篇笔记' }}</span></footer>
+      <footer class="notebook-search-footer"><span>↑ ↓ 选择　↵ 打开</span><span aria-live="polite">{{ query.trim() ? `${results.length} 篇` : `${chapters.length} 篇笔记` }}</span></footer>
       <div class="notebook-search-effects" aria-hidden="true"></div>
     </dialog>
   </div>

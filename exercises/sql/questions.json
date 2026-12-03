@@ -1,0 +1,712 @@
+[
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/selectall.html",
+    "title": "查询整张设施表",
+    "question": "查询 cd.facilities 表中的全部信息。",
+    "answer": "select * from cd.facilities;",
+    "id": "basic-selectall",
+    "analysis": "SELECT * 选择所有列，FROM 指定数据来源。结果包含表中的全部记录，未指定 ORDER BY 时不保证返回顺序。",
+    "number": 1
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/selectspecific.html",
+    "title": "只查看设施名称和会员费用",
+    "question": "列出所有设施的名称与会员使用费用，只返回 name 和 membercost 两列。",
+    "answer": "select name, membercost from cd.facilities;",
+    "id": "basic-selectspecific",
+    "analysis": "在 SELECT 后列出需要的列，用逗号分隔。查询仍然读取所有设施，但输出仅保留指定字段。",
+    "number": 2
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/where.html",
+    "title": "筛选向会员收费的设施",
+    "question": "找出所有向会员收取使用费用的设施，返回其全部信息。",
+    "answer": "select * from cd.facilities where membercost > 0;",
+    "id": "basic-where",
+    "analysis": "用 WHERE membercost > 0 保留收费设施。WHERE 针对每行判断条件，满足条件的行才进入结果。",
+    "number": 3
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/where2.html",
+    "title": "组合两个筛选条件",
+    "question": "找出向会员收费，并且会员费用低于每月维护费 1/50 的设施。返回 facid、name、membercost、monthlymaintenance。",
+    "answer": "select facid, name, membercost, monthlymaintenance \n    from cd.facilities \n    where \n        membercost > 0 and \n        (membercost < monthlymaintenance/50.0);",
+    "id": "basic-where2",
+    "analysis": "AND 要求两个条件同时成立。除数写成 50.0 可以清楚表达小数计算，SELECT 决定返回哪些列，WHERE 决定保留哪些行。",
+    "number": 4
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/where3.html",
+    "title": "按名称搜索设施",
+    "question": "找出名称中包含单词 Tennis 的所有设施，返回全部列。",
+    "answer": "select *\n    from cd.facilities \n    where \n        name like '%Tennis%';",
+    "id": "basic-where3",
+    "analysis": "LIKE 的 % 匹配任意长度的字符串，因此 %Tennis% 可以匹配开头、中间或结尾出现 Tennis 的名称。",
+    "number": 5
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/where4.html",
+    "title": "匹配多个编号",
+    "question": "查询编号为 1 或 5 的设施的全部信息，尝试不用 OR。",
+    "answer": "select *\n    from cd.facilities \n    where \n        facid in (1,5);",
+    "id": "basic-where4",
+    "analysis": "IN (1, 5) 检查字段是否等于列表中的任意一个值，适合枚举多个可接受值。",
+    "number": 6
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/classify.html",
+    "title": "给设施标注费用档位",
+    "question": "按每月维护费为设施分类。大于 100 美元标为 expensive，其余标为 cheap，返回设施名称和分类。",
+    "answer": "select name, \n    case when (monthlymaintenance > 100) then\n        'expensive'\n    else\n        'cheap'\n    end as cost\n    from cd.facilities;",
+    "id": "basic-classify",
+    "analysis": "CASE 为每行计算一个分类值，WHEN 判断条件，THEN 和 ELSE 提供结果，AS cost 给计算列命名。官网题面末句提到维护费，但示例结果和答案输出的是 name、cost，这里按示例结果练习。",
+    "number": 7
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/date.html",
+    "title": "按入会日期筛选",
+    "question": "列出从 2012 年 9 月 1 日起加入的会员，返回 memid、surname、firstname、joindate。",
+    "answer": "select memid, surname, firstname, joindate \n    from cd.members\n    where joindate >= '2012-09-01';",
+    "id": "basic-date",
+    "analysis": "时间戳可以直接比较。>= 包含 9 月 1 日零点，与官网答案的边界一致。",
+    "number": 8
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/unique.html",
+    "title": "姓氏去重并排序",
+    "question": "从会员表中取按姓氏升序排列的前 10 个不同姓氏，结果中不能重复。",
+    "answer": "select distinct surname \n    from cd.members\norder by surname\nlimit 10;",
+    "id": "basic-unique",
+    "analysis": "DISTINCT 对输出的姓氏去重，ORDER BY surname 决定顺序，LIMIT 10 限制输出数量。先明确排序，前 10 个才有确定含义。",
+    "number": 9
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/union.html",
+    "title": "合并两次查询的结果",
+    "question": "将所有会员姓氏与所有设施名称合并成一列。",
+    "answer": "select surname \n    from cd.members\nunion\nselect name\n    from cd.facilities;",
+    "id": "basic-union",
+    "analysis": "UNION 把两个查询的行合在一起，并去除重复结果。两边列数应相同，对应列类型要兼容。需要保留重复行时使用 UNION ALL。",
+    "number": 10
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/agg.html",
+    "title": "查询最近入会时间",
+    "question": "查询最近一位会员的入会时间，只返回日期时间。",
+    "answer": "select max(joindate) as latest\n    from cd.members;",
+    "id": "basic-agg",
+    "analysis": "MAX(joindate) 将所有入会时间汇总成最大值。这个查询只需要时间，因此直接使用聚合函数即可。",
+    "number": 11
+  },
+  {
+    "category": "basic",
+    "url": "https://pgexercises.com/questions/basic/agg2.html",
+    "title": "查询最近入会的会员",
+    "question": "查询最近入会会员的 firstname、surname 和 joindate。如果多人入会时间相同，应全部返回。",
+    "answer": "select firstname, surname, joindate\n    from cd.members\n    where joindate = \n        (select max(joindate) \n            from cd.members);",
+    "id": "basic-agg2",
+    "analysis": "先用子查询得到最大入会时间，再查找时间等于该值的记录。只使用排序加 LIMIT 1 会漏掉并列结果。",
+    "number": 12
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/simplejoin.html",
+    "title": "连接会员和预订",
+    "question": "查询姓名为 David Farrell 的会员的所有预订开始时间。",
+    "answer": "select bks.starttime \n    from \n        cd.bookings bks\n        inner join cd.members mems\n            on mems.memid = bks.memid\n    where \n        mems.firstname='David' \n        and mems.surname='Farrell';",
+    "id": "joins-simplejoin",
+    "analysis": "预订表只有会员编号，需要通过 memid 连接会员表，随后按 firstname 和 surname 筛选。表别名可以缩短重复的限定名称。",
+    "number": 13
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/simplejoin2.html",
+    "title": "查询指定日期的网球场预订",
+    "question": "查询 2012-09-21 当天网球场的预订，返回开始时间与设施名称，并按开始时间升序排列。",
+    "answer": "select bks.starttime as start, facs.name as name\n    from \n        cd.facilities facs\n        inner join cd.bookings bks\n            on facs.facid = bks.facid\n    where \n        facs.name in ('Tennis Court 2','Tennis Court 1') and\n        bks.starttime >= '2012-09-21' and\n        bks.starttime < '2012-09-22'\norder by bks.starttime;",
+    "id": "joins-simplejoin2",
+    "analysis": "通过 facid 连接设施和预订。时间范围包含当天零点、不包含次日零点，可以覆盖当天所有时间。官网用设施编号 0、1 识别两块网球场。",
+    "number": 14
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/self.html",
+    "title": "找出推荐过他人的会员",
+    "question": "列出所有推荐过其他会员的会员，不重复，按 surname、firstname 升序排列。",
+    "answer": "select distinct recs.firstname as firstname, recs.surname as surname\n    from \n        cd.members mems\n        inner join cd.members recs\n            on recs.memid = mems.recommendedby\norder by surname, firstname;",
+    "id": "joins-self",
+    "analysis": "同一张会员表分别扮演推荐人和被推荐人，用自连接匹配 recommendedby 与 memid。一个人可能推荐多人，因此用 DISTINCT 去重。",
+    "number": 15
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/self2.html",
+    "title": "列出会员及其推荐人",
+    "question": "列出所有会员的姓名和推荐人的姓名，没有推荐人的会员也要保留。按会员 surname、firstname 排序。",
+    "answer": "select mems.firstname as memfname, mems.surname as memsname, recs.firstname as recfname, recs.surname as recsname\n    from \n        cd.members mems\n        left outer join cd.members recs\n            on recs.memid = mems.recommendedby\norder by memsname, memfname;",
+    "id": "joins-self2",
+    "analysis": "LEFT JOIN 保留左侧的全部会员，右侧找不到推荐人时对应列为 NULL。自连接的两个别名分别表示会员与推荐人。",
+    "number": 16
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/threejoin.html",
+    "title": "查询使用过网球场的会员",
+    "question": "列出使用过网球场的会员，返回拼接成一列的会员姓名和球场名称。去除重复的会员与球场组合，先按会员姓名，再按球场名称排序。",
+    "answer": "select distinct mems.firstname || ' ' || mems.surname as member, facs.name as facility\n    from \n        cd.members mems\n        inner join cd.bookings bks\n            on mems.memid = bks.memid\n        inner join cd.facilities facs\n            on bks.facid = facs.facid\n    where\n        facs.name in ('Tennis Court 2','Tennis Court 1')\norder by member, facility",
+    "id": "joins-threejoin",
+    "analysis": "通过预订表连接会员和设施两张表。用字符串拼接形成姓名，再对姓名与设施名称的组合去重。",
+    "number": 17
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/threejoin2.html",
+    "title": "找出高费用预订",
+    "question": "找出 2012-09-14 当天费用超过 30 美元的预订。访客编号为 0，会员与访客的收费标准不同，单价对应半小时。返回拼接后的姓名、设施名称和费用，按费用降序，不使用子查询。",
+    "answer": "select mems.firstname || ' ' || mems.surname as member, \n    facs.name as facility, \n    case \n        when mems.memid = 0 then\n            bks.slots*facs.guestcost\n        else\n            bks.slots*facs.membercost\n    end as cost\n        from\n                cd.members mems                \n                inner join cd.bookings bks\n                        on mems.memid = bks.memid\n                inner join cd.facilities facs\n                        on bks.facid = facs.facid\n        where\n        bks.starttime >= '2012-09-14' and \n        bks.starttime < '2012-09-15' and (\n            (mems.memid = 0 and bks.slots*facs.guestcost > 30) or\n            (mems.memid != 0 and bks.slots*facs.membercost > 30)\n        )\norder by cost desc;",
+    "id": "joins-threejoin2",
+    "analysis": "连接三张表，用 CASE 按身份选择单价，再乘 slots 得到总费用。WHERE 同时限制日期与费用。这里不能在同层 WHERE 中直接使用 SELECT 定义的 cost 别名，因此要表达相应的费用条件。",
+    "number": 18
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/sub.html",
+    "title": "不用连接查询推荐人",
+    "question": "不使用任何 JOIN，列出所有会员及其推荐人。姓名都按 firstname 加空格加 surname 拼成一列，结果不重复，并按会员姓名排序。",
+    "answer": "select distinct mems.firstname || ' ' ||  mems.surname as member,\n    (select recs.firstname || ' ' || recs.surname as recommender \n        from cd.members recs \n        where recs.memid = mems.recommendedby\n    )\n    from \n        cd.members mems\norder by member;",
+    "id": "joins-sub",
+    "analysis": "SELECT 中的相关子查询利用当前会员的 recommendedby 查找推荐人。没有匹配时返回 NULL，找到一条时返回姓名。标量子查询不能返回多行，memid 主键保证这里最多匹配一人。",
+    "number": 19
+  },
+  {
+    "category": "joins",
+    "url": "https://pgexercises.com/questions/joins/tjsub.html",
+    "title": "用子查询整理费用计算",
+    "question": "重新完成高费用预订题：查询 2012-09-14 当天费用超过 30 美元的预订，访客编号为 0。返回拼接后的姓名、设施名称和费用，按费用降序。使用子查询，避免在筛选和输出中重复计算费用。",
+    "answer": "select member, facility, cost from (\n    select \n        mems.firstname || ' ' || mems.surname as member,\n        facs.name as facility,\n        case\n            when mems.memid = 0 then\n                bks.slots*facs.guestcost\n            else\n                bks.slots*facs.membercost\n        end as cost\n        from\n            cd.members mems\n            inner join cd.bookings bks\n                on mems.memid = bks.memid\n            inner join cd.facilities facs\n                on bks.facid = facs.facid\n        where\n            bks.starttime >= '2012-09-14' and\n            bks.starttime < '2012-09-15'\n    ) as bookings\n    where cost > 30\norder by cost desc;",
+    "id": "joins-tjsub",
+    "analysis": "内层查询先连接表并计算 cost，外层将它当作普通结果列，用 WHERE cost > 30 筛选。给子查询起别名后，查询的计算层次会更清楚。",
+    "number": 20
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/insert.html",
+    "title": "新增水疗设施",
+    "question": "向设施表新增一项：facid=9、name='Spa'、membercost=20、guestcost=30、initialoutlay=100000、monthlymaintenance=800。",
+    "answer": "insert into cd.facilities\n    (facid, name, membercost, guestcost, initialoutlay, monthlymaintenance)\n    values (9, 'Spa', 20, 30, 100000, 800);",
+    "id": "updates-insert",
+    "analysis": "INSERT INTO 指定目标表和列，VALUES 提供对应的值。显式列出列名，便于核对每个值对应的字段。",
+    "number": 21
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/insert2.html",
+    "title": "一次插入多行",
+    "question": "用一条命令新增两项设施。第一项为 (9, 'Spa', 20, 30, 100000, 800)，第二项为 (10, 'Squash Court 2', 3.5, 17.5, 5000, 80)，字段依次是 facid、name、membercost、guestcost、initialoutlay、monthlymaintenance。",
+    "answer": "insert into cd.facilities\n    (facid, name, membercost, guestcost, initialoutlay, monthlymaintenance)\n    values\n        (9, 'Spa', 20, 30, 100000, 800),\n        (10, 'Squash Court 2', 3.5, 17.5, 5000, 80);",
+    "id": "updates-insert2",
+    "analysis": "VALUES 后可以写多组括号，用逗号分开。每组的字段数量和顺序都要与目标列对应。",
+    "number": 22
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/insert3.html",
+    "title": "插入计算得到的编号",
+    "question": "新增 Spa，会员费用 20、访客费用 30、初始投入 100000、每月维护费 800。facid 取现有最大编号加 1，不写固定编号。",
+    "answer": "insert into cd.facilities\n    (facid, name, membercost, guestcost, initialoutlay, monthlymaintenance)\n    select (select max(facid) from cd.facilities)+1, 'Spa', 20, 30, 100000, 800;",
+    "id": "updates-insert3",
+    "analysis": "INSERT ... SELECT 将查询生成的一行写入表中，子查询计算 MAX(facid)+1。这种写法适用于本题，在并发写入的应用里应使用 identity 或序列生成编号，避免两个事务取到相同编号。",
+    "number": 23
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/update.html",
+    "title": "修改设施初始投入",
+    "question": "第二块网球场的初始投入录入有误，应为 10000，原来录成了 8000。修改这条记录。",
+    "answer": "update cd.facilities\n    set initialoutlay = 10000\n    where facid = 1;",
+    "id": "updates-update",
+    "analysis": "UPDATE 指定要改的表，SET 指定新值，WHERE facid = 1 限定第二块网球场。省略 WHERE 会修改整张表。",
+    "number": 24
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/updatemultiple.html",
+    "title": "同时更新多行多列",
+    "question": "将两块网球场的会员费用都改成 6，访客费用都改成 30。",
+    "answer": "update cd.facilities\n    set\n        membercost = 6,\n        guestcost = 30\n    where facid in (0,1);",
+    "id": "updates-updatemultiple",
+    "analysis": "SET 可以同时给多列赋值，WHERE facid IN (0, 1) 选中两块球场。一次语句就能更新多行的多个字段。",
+    "number": 25
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/updatecalculated.html",
+    "title": "参考另一行更新价格",
+    "question": "将第二块网球场的会员费用和访客费用调整为第一块网球场对应费用的 1.1 倍。不要把价格写成固定值，以便以后复用。",
+    "answer": "update cd.facilities facs\n    set\n        membercost = (select membercost * 1.1 from cd.facilities where facid = 0),\n        guestcost = (select guestcost * 1.1 from cd.facilities where facid = 0)\n    where facs.facid = 1;",
+    "id": "updates-updatecalculated",
+    "analysis": "SET 中的子查询读取第一块球场的价格并乘 1.1。要更新多列时，也可使用 PostgreSQL 的 UPDATE ... FROM，减少重复子查询。",
+    "number": 26
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/delete.html",
+    "title": "清空预订记录",
+    "question": "删除 cd.bookings 表中的所有预订记录。",
+    "answer": "delete from cd.bookings;",
+    "id": "updates-delete",
+    "analysis": "DELETE FROM cd.bookings 没有 WHERE，因此删除全部行，表结构仍然保留。这道题只在官网的练习数据中执行。",
+    "number": 27
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/deletewh.html",
+    "title": "删除指定会员",
+    "question": "从会员表删除从未预订过的 37 号会员。",
+    "answer": "delete from cd.members where memid = 37;",
+    "id": "updates-deletewh",
+    "analysis": "WHERE memid = 37 将删除范围限制为这一人。主键是定位单条记录的常用依据，实际删除还需要满足表上的外键约束。",
+    "number": 28
+  },
+  {
+    "category": "updates",
+    "url": "https://pgexercises.com/questions/updates/deletewh2.html",
+    "title": "删除所有从未预订的会员",
+    "question": "把上一题推广为删除所有从未有过预订的会员。",
+    "answer": "delete from cd.members where memid not in (select memid from cd.bookings);",
+    "id": "updates-deletewh2",
+    "analysis": "子查询提供已有预订的会员编号，NOT IN 选出不在其中的会员。这里预订的 memid 非空。如果子查询可能包含 NULL，可以使用 NOT EXISTS 表达没有匹配预订的条件。其他数据上的推荐人外键也可能阻止删除。",
+    "number": 29
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/count.html",
+    "title": "统计设施总数",
+    "question": "统计设施表中一共有多少个设施，只返回总数。",
+    "answer": "select count(*) from cd.facilities;",
+    "id": "aggregates-count",
+    "analysis": "COUNT(*) 对输入行计数，无论某列是否为 NULL。它返回一个汇总结果。",
+    "number": 30
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/count2.html",
+    "title": "统计高访客费用设施",
+    "question": "统计访客费用大于或等于 10 的设施数量。",
+    "answer": "select count(*) from cd.facilities where guestcost >= 10;",
+    "id": "aggregates-count2",
+    "analysis": "WHERE 先筛出 guestcost >= 10 的行，再用 COUNT(*) 计数。",
+    "number": 31
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/count3.html",
+    "title": "统计每位推荐人的推荐次数",
+    "question": "统计每位推荐人推荐了多少会员，按推荐人编号排序。",
+    "answer": "select recommendedby, count(*) \n    from cd.members\n    where recommendedby is not null\n    group by recommendedby\norder by recommendedby;",
+    "id": "aggregates-count3",
+    "analysis": "先排除 recommendedby 为 NULL 的记录，再按 recommendedby 分组并计数。结果只包含至少推荐过一人的会员，未推荐过他人的会员不会额外产生零计数行。",
+    "number": 32
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachours.html",
+    "title": "统计每个设施的预订时段",
+    "question": "统计每个设施累计被预订的 slots。返回设施编号和总时段数，按设施编号排序。",
+    "answer": "select facid, sum(slots) as \"Total Slots\"\n    from cd.bookings\n    group by facid\norder by facid;",
+    "id": "aggregates-fachours",
+    "analysis": "GROUP BY facid 将同一设施的记录归在一起，SUM(slots) 在每一组内部求和。一个 slot 是半小时，slots 总数与预订笔数不同。",
+    "number": 33
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachoursbymonth.html",
+    "title": "统计九月各设施的预订时段",
+    "question": "统计 2012 年 9 月每个设施的总预订时段。返回设施编号和 slots 总数，按总时段数升序。",
+    "answer": "select facid, sum(slots) as \"Total Slots\"\n    from cd.bookings\n    where\n        starttime >= '2012-09-01'\n        and starttime < '2012-10-01'\n    group by facid\norder by sum(slots);",
+    "id": "aggregates-fachoursbymonth",
+    "analysis": "先用 WHERE 取 9 月 1 日至 10 月 1 日之前的记录，再分组求和。筛选发生在聚合之前。",
+    "number": 34
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachoursbymonth2.html",
+    "title": "按设施和月份统计",
+    "question": "统计 2012 年各设施每个月的总预订时段，返回设施编号、月份和 slots 总数，按设施编号、月份排序。",
+    "answer": "select facid, extract(month from starttime) as month, sum(slots) as \"Total Slots\"\n    from cd.bookings\n    where extract(year from starttime) = 2012\n    group by facid, month\norder by facid, month;",
+    "id": "aggregates-fachoursbymonth2",
+    "analysis": "用 EXTRACT 提取月份，按 facid 与 month 的组合分组。先限制年份，可以避免把不同年份的相同月份合在一起。",
+    "number": 35
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/members1.html",
+    "title": "统计有过预订的会员人数",
+    "question": "统计至少有一次预订的会员数量，包括访客。",
+    "answer": "select count(distinct memid) from cd.bookings",
+    "id": "aggregates-members1",
+    "analysis": "COUNT(DISTINCT memid) 先将预订中的会员编号去重，再计数。COUNT(*) 统计的是预订笔数，会把同一个会员重复计算。",
+    "number": 36
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachours1a.html",
+    "title": "筛选总时段超过 1000 的设施",
+    "question": "列出累计预订超过 1000 个 slots 的设施，返回设施编号和总时段数，按设施编号排序。",
+    "answer": "select facid, sum(slots) as \"Total Slots\"\n        from cd.bookings\n        group by facid\n        having sum(slots) > 1000\n        order by facid",
+    "id": "aggregates-fachours1a",
+    "analysis": "GROUP BY 产生设施的合计值，HAVING SUM(slots) > 1000 对分组结果筛选。WHERE 无法直接用同层聚合结果做判断。",
+    "number": 37
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/facrev.html",
+    "title": "统计各设施收入",
+    "question": "计算每个设施的总收入，返回设施名称和收入，按收入升序。注意会员和访客使用不同单价。",
+    "answer": "select facs.name, sum(slots * case\n            when memid = 0 then facs.guestcost\n            else facs.membercost\n        end) as revenue\n    from cd.bookings bks\n    inner join cd.facilities facs\n        on bks.facid = facs.facid\n    group by facs.name\norder by revenue;",
+    "id": "aggregates-facrev",
+    "analysis": "每笔预订先用 CASE 判断 memid 是否为 0，选择访客或会员单价，再乘 slots。按设施分组后对每笔费用求 SUM。",
+    "number": 38
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/facrev2.html",
+    "title": "筛选收入低于 1000 的设施",
+    "question": "列出总收入小于 1000 的设施，返回设施名称和总收入，按收入升序。计算时区分会员与访客单价。",
+    "answer": "select name, revenue from (\n    select facs.name, sum(case \n                when memid = 0 then slots * facs.guestcost\n                else slots * membercost\n            end) as revenue\n        from cd.bookings bks\n        inner join cd.facilities facs\n            on bks.facid = facs.facid\n        group by facs.name\n    ) as agg where revenue < 1000\norder by revenue;",
+    "id": "aggregates-facrev2",
+    "analysis": "内层查询先求各设施收入，外层筛选 revenue < 1000。也可以使用 HAVING，但需要在条件中再次写出收入聚合表达式。",
+    "number": 39
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachours2.html",
+    "title": "找出预订时段最多的设施",
+    "question": "输出累计 slots 最多的设施编号和总时段数。进一步尝试不用 LIMIT 实现。",
+    "answer": "select facid, sum(slots) as \"Total Slots\"\n    from cd.bookings\n    group by facid\norder by sum(slots) desc\nLIMIT 1;",
+    "id": "aggregates-fachours2",
+    "analysis": "基础写法将分组后的总时段降序排序，再取第一行。若要返回并列第一，可以用 CTE 保存各设施总数，再筛选总数等于最大值的设施。",
+    "number": 40
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachoursbymonth3.html",
+    "title": "加入设施小计和总计",
+    "question": "统计 2012 年各设施每月的 slots，并增加每个设施跨月份的小计，以及所有设施跨月份的总计。返回设施编号、月份、总时段数，按编号、月份排序。汇总掉的月份或设施编号显示为 NULL。",
+    "answer": "select facid, extract(month from starttime) as month, sum(slots) as slots\n    from cd.bookings\n    where\n        starttime >= '2012-01-01'\n        and starttime < '2013-01-01'\n    group by rollup(facid, month)\norder by facid, month;",
+    "id": "aggregates-fachoursbymonth3",
+    "analysis": "ROLLUP(facid, month) 依次产生按设施与月份分组、只按设施分组、全部汇总三种结果。汇总产生的 NULL 表示该层级不再区分该字段，需要和数据原有的 NULL 区分时可用 GROUPING。",
+    "number": 41
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachours3.html",
+    "title": "把预订时段换成小时",
+    "question": "统计各设施的总预订小时数，一个 slot 为半小时。返回设施编号、名称和小时数，按编号排序，尝试将小时数保留两位小数。",
+    "answer": "select facs.facid, facs.name,\n    trim(to_char(sum(bks.slots)/2.0, '9999999999999999D99')) as \"Total Hours\"\n\n    from cd.bookings bks\n    inner join cd.facilities facs\n        on facs.facid = bks.facid\n    group by facs.facid, facs.name\norder by facs.facid;",
+    "id": "aggregates-fachours3",
+    "analysis": "先按设施求 SUM(slots)，再除以 2.0 避免整数除法丢失小数。ROUND 可以指定保留的小数位数。",
+    "number": 42
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/nbooking.html",
+    "title": "查询每位会员九月起的首次预订",
+    "question": "列出各会员从 2012-09-01 起的首次预订，返回姓、名、会员编号和开始时间，按会员编号排序。",
+    "answer": "select mems.surname, mems.firstname, mems.memid, min(bks.starttime) as starttime\n    from cd.bookings bks\n    inner join cd.members mems on\n        mems.memid = bks.memid\n    where starttime >= '2012-09-01'\n    group by mems.surname, mems.firstname, mems.memid\norder by mems.memid;",
+    "id": "aggregates-nbooking",
+    "analysis": "WHERE 先排除九月之前的预订，按会员分组后对开始时间取 MIN。没有符合日期条件预订的会员不出现在这份结果里。",
+    "number": 43
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/countmembers.html",
+    "title": "每行附上会员总人数",
+    "question": "列出会员姓名，每行同时显示会员总人数，包含访客，按入会时间排序。",
+    "answer": "select count(*) over(), firstname, surname\n    from cd.members\norder by joindate",
+    "id": "aggregates-countmembers",
+    "analysis": "COUNT(*) OVER() 将整个结果集的行数附加到每一行，同时保留会员明细。普通 COUNT 聚合会将输入汇总成一行。",
+    "number": 44
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/nummembers.html",
+    "title": "给会员名单连续编号",
+    "question": "按入会日期给所有会员连续编号，包含访客。会员原本的 memid 不一定连续，不能直接拿来作为序号。",
+    "answer": "select row_number() over(order by joindate), firstname, surname\n    from cd.members\norder by joindate",
+    "id": "aggregates-nummembers",
+    "analysis": "ROW_NUMBER() OVER(ORDER BY joindate) 根据窗口中的顺序生成连续序号。外层 ORDER BY 决定最终展示顺序。入会时间相同时如需固定次序，可以再按 memid 排序。",
+    "number": 45
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/fachours4.html",
+    "title": "保留并列第一的设施",
+    "question": "找出累计预订 slots 最多的设施，返回设施编号与总时段数，出现并列时全部保留。",
+    "answer": "select facid, total from (\n    select facid, sum(slots) total, rank() over (order by sum(slots) desc) rank\n            from cd.bookings\n        group by facid\n    ) as ranked\n    where rank = 1",
+    "id": "aggregates-fachours4",
+    "analysis": "先分组统计，再用 RANK 按 SUM(slots) 降序排名，最后在外层筛选 rank = 1。窗口函数在聚合后计算，外层查询才能筛选排名结果。",
+    "number": 46
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/rankmembers.html",
+    "title": "按取整后的使用小时排名",
+    "question": "统计会员使用设施的总小时数，包含访客，将小时数四舍五入到最接近的 10 小时，再按这个值排名。返回 firstname、surname、取整小时数、排名，按排名、姓、名排序。",
+    "answer": "select firstname, surname,\n    ((sum(bks.slots)+10)/20)*10 as hours,\n    rank() over (order by ((sum(bks.slots)+10)/20)*10 desc) as rank\n\n    from cd.bookings bks\n    inner join cd.members mems\n        on bks.memid = mems.memid\n    group by mems.memid\norder by rank, surname, firstname;",
+    "id": "aggregates-rankmembers",
+    "analysis": "官网利用整数运算 ((SUM(slots)+10)/20)*10 完成从半小时时段到整十小时的四舍五入。RANK 为并列值提供相同名次，并跳过后续名次，例如 1、2、2、4。DENSE_RANK 则会得到 1、2、2、3。",
+    "number": 47
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/facrev3.html",
+    "title": "找出收入前三名设施",
+    "question": "列出收入排名前三的设施，包含并列。返回设施名称和排名，按排名、设施名称排序。",
+    "answer": "select name, rank from (\n    select facs.name as name, rank() over (order by sum(case\n                when memid = 0 then slots * facs.guestcost\n                else slots * membercost\n            end) desc) as rank\n        from cd.bookings bks\n        inner join cd.facilities facs\n            on bks.facid = facs.facid\n        group by facs.name\n    ) as subq\n    where rank <= 3\norder by rank, name;",
+    "id": "aggregates-facrev3",
+    "analysis": "先区分会员与访客费用并汇总，再用 RANK 按收入降序排名，外层保留 rank <= 3。官网主答案只按 rank 排序，这里补上 name 来满足题面要求。",
+    "number": 48
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/classify.html",
+    "title": "按收入分成三个档位",
+    "question": "根据收入将设施尽量平均地分成 high、average、low 三组，按分组顺序和设施名称排序。",
+    "answer": "select name, case when class=1 then 'high'\n        when class=2 then 'average'\n        else 'low'\n        end revenue\n    from (\n        select facs.name as name, ntile(3) over (order by sum(case\n                when memid = 0 then slots * facs.guestcost\n                else slots * membercost\n            end) desc) as class\n        from cd.bookings bks\n        inner join cd.facilities facs\n            on bks.facid = facs.facid\n        group by facs.name\n    ) as subq\norder by class, name;",
+    "id": "aggregates-classify",
+    "analysis": "NTILE(3) 按收入顺序把行数分成三个尽量等大的桶，输出 1、2、3。CASE 把桶编号转成英文标签。分桶按行数分配，并列收入也可能被拆到不同桶。",
+    "number": 49
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/payback.html",
+    "title": "计算设施回本时间",
+    "question": "根据已有的三个完整月的数据，估算每个设施收回初始投入需要多少个月，考虑持续发生的每月维护费。返回设施名称和回本月数，按名称排序，无需处理月份天数差异。",
+    "answer": "select     facs.name as name,\n    facs.initialoutlay/((sum(case\n            when memid = 0 then slots * facs.guestcost\n            else slots * membercost\n        end)/3) - facs.monthlymaintenance) as months\n    from cd.bookings bks\n    inner join cd.facilities facs\n        on bks.facid = facs.facid\n    group by facs.facid\norder by name;",
+    "id": "aggregates-payback",
+    "analysis": "先用三个月总收入除以 3 得到平均月收入，再减去每月维护费，初始投入除以月净收入得到回本月数。这是题目设定下的估算。实际应用要单独处理月净收入为零或负数的情况。",
+    "number": 50
+  },
+  {
+    "category": "aggregates",
+    "url": "https://pgexercises.com/questions/aggregates/rollingavg.html",
+    "title": "计算十五天滚动平均收入",
+    "question": "对 2012 年 8 月的每一天，计算当天及此前 14 天的总收入的日均值。返回日期和收入，按日期排序。没有收入的日期也要计入平均值。",
+    "answer": "SELECT d.day::date AS date,\n       COALESCE((\n           SELECT SUM(b.slots * CASE WHEN b.memid = 0\n                                    THEN f.guestcost ELSE f.membercost END)\n           FROM cd.bookings AS b\n           JOIN cd.facilities AS f ON f.facid = b.facid\n           WHERE b.starttime >= d.day - INTERVAL '14 days'\n             AND b.starttime < d.day + INTERVAL '1 day'\n       ), 0) / 15.0 AS revenue\nFROM generate_series(TIMESTAMP '2012-08-01',\n                     TIMESTAMP '2012-08-31', INTERVAL '1 day') AS d(day)\nORDER BY date;",
+    "id": "aggregates-rollingavg",
+    "analysis": "GENERATE_SERIES 生成八月的全部日期，相关子查询求每个日期对应的 15 天收入，再固定除以 15。这样零收入日仍占分母的一天。也可先补全逐日收入再使用窗口平均。这里将区间下界写为 >=，并用 COALESCE 处理整个窗口都没有收入的情况。",
+    "number": 51
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/timestamp.html",
+    "title": "构造时间戳",
+    "question": "生成表示 2012 年 8 月 31 日凌晨 1 点的 timestamp 值。",
+    "answer": "select timestamp '2012-08-31 01:00:00';",
+    "id": "date-timestamp",
+    "analysis": "TIMESTAMP 后接字符串字面量，可以明确指定日期时间的类型，避免它只被当作普通文本。",
+    "number": 52
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/interval.html",
+    "title": "计算时间戳之差",
+    "question": "计算 timestamp '2012-08-31 01:00:00' 减去 timestamp '2012-07-30 01:00:00' 的结果。",
+    "answer": "select timestamp '2012-08-31 01:00:00' - timestamp '2012-07-30 01:00:00' as interval;",
+    "id": "date-interval",
+    "analysis": "两个 timestamp 相减得到 interval，可以表示相差的天数、小时等。",
+    "number": 53
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/series.html",
+    "title": "生成十月的日期",
+    "question": "列出 2012 年 10 月的所有日期。可以返回零点的时间戳，也可以返回 date。",
+    "answer": "select generate_series(timestamp '2012-10-01', timestamp '2012-10-31', interval '1 day') as ts;",
+    "id": "date-series",
+    "analysis": "GENERATE_SERIES 接受起点、终点和步长，按 1 day 生成序列。终点包含在内，因此用 10 月 31 日作为最后一天。",
+    "number": 54
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/extract.html",
+    "title": "提取日期中的日",
+    "question": "从 timestamp '2012-08-31' 提取该月的第几日，以整数返回。",
+    "answer": "SELECT CAST(EXTRACT(DAY FROM TIMESTAMP '2012-08-31') AS integer);",
+    "id": "date-extract",
+    "analysis": "EXTRACT(DAY FROM ...) 提取日字段。若需要保证结果是整数类型，可以显式 CAST 为 integer。",
+    "number": 55
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/interval2.html",
+    "title": "把时间差换成秒",
+    "question": "计算 2012-08-31 01:00:00 到 2012-09-02 00:00:00 之间相差多少秒。",
+    "answer": "select extract(epoch from (timestamp '2012-09-02 00:00:00' - '2012-08-31 01:00:00'));",
+    "id": "date-interval2",
+    "analysis": "先得到 interval，再通过 EXTRACT(EPOCH FROM interval) 取总秒数。直接提取 SECOND 只得到秒字段，无法表达整个时间间隔。",
+    "number": 56
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/daysinmonth.html",
+    "title": "计算每个月有多少天",
+    "question": "列出 2012 年每个月的天数。第一列是整数月份，第二列用 interval 表示该月长度。",
+    "answer": "select     cast(extract(month from cal.month) as integer) as month,\n    (cal.month + interval '1 month') - cal.month as length\n    from\n    (\n        select generate_series(timestamp '2012-01-01', timestamp '2012-12-01', interval '1 month') as month\n    ) cal\norder by month;",
+    "id": "date-daysinmonth",
+    "analysis": "先每隔一个月生成月初，用下个月月初减去本月月初得到实际天数。月份长度不同，不能统一写成 30 天。题目要求整数月份，这里为 EXTRACT 结果补上 integer 转换。",
+    "number": 57
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/daysremaining.html",
+    "title": "计算本月剩余天数",
+    "question": "给定 timestamp '2012-02-11 01:00:00'，计算本月还剩多少天，当天无论经过多久都按完整一天算。返回一个 interval。",
+    "answer": "select (date_trunc('month',ts.testts) + interval '1 month') \n        - date_trunc('day', ts.testts) as remaining\n    from (select timestamp '2012-02-11 01:00:00' as testts) ts",
+    "id": "date-daysremaining",
+    "analysis": "DATE_TRUNC('month', ...) 得到月初，加一个月得到下月月初。再减去截到当天零点的时间，就能把当天完整计入。",
+    "number": 58
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/endtimes.html",
+    "title": "计算预订结束时间",
+    "question": "查询系统中最后结束的 10 笔预订，返回开始和结束时间，先按结束时间降序，再按开始时间降序。",
+    "answer": "select starttime, starttime + slots*(interval '30 minutes') endtime\n    from cd.bookings\n    order by endtime desc, starttime desc\n    limit 10",
+    "id": "date-endtimes",
+    "analysis": "结束时间等于 starttime + slots * INTERVAL '30 minutes'。计算后排序并 LIMIT 10，得到最后结束的十笔预订。",
+    "number": 59
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/bookingspermonth.html",
+    "title": "统计每月预订笔数",
+    "question": "按月统计预订数量，结果按月份排序。",
+    "answer": "select date_trunc('month', starttime) as month, count(*)\n    from cd.bookings\n    group by month\n    order by month",
+    "id": "date-bookingspermonth",
+    "analysis": "DATE_TRUNC('month', starttime) 将同月时间统一到月初，再分组计数。保留年份信息可以避免不同年份的同一个月份被混在一起。",
+    "number": 60
+  },
+  {
+    "category": "date",
+    "url": "https://pgexercises.com/questions/date/utilisationpermonth.html",
+    "title": "计算设施每月利用率",
+    "question": "计算各设施每月的利用率百分比，按设施名称、月份排序，保留一位小数。每天 08:00 开门，20:30 关门，所有月份都按整月营业处理。",
+    "answer": "select name, month, \n    round((100*slots)/\n        cast(\n            25*(cast((month + interval '1 month') as date)\n            - cast (month as date)) as numeric),1) as utilisation\n    from  (\n        select facs.name as name, date_trunc('month', starttime) as month, sum(slots) as slots\n            from cd.bookings bks\n            inner join cd.facilities facs\n                on bks.facid = facs.facid\n            group by facs.facid, month\n    ) as inn\norder by name, month",
+    "id": "date-utilisationpermonth",
+    "analysis": "每天营业 12.5 小时，即 25 个 slots。月可用时段数为 25 乘以该月天数，利用率为实际预订 slots 除以可用 slots 再乘 100。日期相减得到整数天数，小数运算后用 ROUND 保留一位小数。",
+    "number": 61
+  },
+  {
+    "category": "string",
+    "url": "https://pgexercises.com/questions/string/concat.html",
+    "title": "格式化会员姓名",
+    "question": "将所有会员姓名输出为 'Surname, Firstname'，即姓、逗号、空格、名。",
+    "answer": "select surname || ', ' || firstname as name from cd.members",
+    "id": "string-concat",
+    "analysis": "使用 ",
+    "number": 62
+  },
+  {
+    "category": "string",
+    "url": "https://pgexercises.com/questions/string/like.html",
+    "title": "按名称前缀查找",
+    "question": "查询名称以 Tennis 开头的所有设施，返回全部列。",
+    "answer": "select * from cd.facilities where name like 'Tennis%';",
+    "id": "string-like",
+    "analysis": "LIKE 'Tennis%' 固定前缀，并允许后面跟任意长度的字符串。它与 %Tennis% 的包含匹配范围不同。",
+    "number": 63
+  },
+  {
+    "category": "string",
+    "url": "https://pgexercises.com/questions/string/case.html",
+    "title": "忽略大小写查找",
+    "question": "忽略大小写，查找名称以 tennis 开头的设施，返回全部列。",
+    "answer": "select * from cd.facilities where upper(name) like 'TENNIS%';",
+    "id": "string-case",
+    "analysis": "官网使用 UPPER(name) LIKE 'TENNIS%' 将名称统一成大写后匹配。PostgreSQL 也提供 ILIKE，可以直接表达不区分大小写的模式匹配。",
+    "number": 64
+  },
+  {
+    "category": "string",
+    "url": "https://pgexercises.com/questions/string/reg.html",
+    "title": "找出带括号的电话号码",
+    "question": "找出电话号码中包含左括号或右括号的会员，返回会员编号和电话号码，按会员编号排序。",
+    "answer": "select memid, telephone from cd.members where telephone ~ '[()]';",
+    "id": "string-reg",
+    "analysis": "正则表达式 [()] 匹配任意一个括号。~ 表示区分大小写的正则匹配，也可以用两个 LIKE 条件结合 OR 完成这道题。",
+    "number": 65
+  },
+  {
+    "category": "string",
+    "url": "https://pgexercises.com/questions/string/pad.html",
+    "title": "给邮编补前导零",
+    "question": "会员表的邮编按数值存储，导致前导零丢失。取出全部邮编，不足 5 位的在左侧补 0，按补齐后的邮编排序。",
+    "answer": "select lpad(cast(zipcode as char(5)),5,'0') zip from cd.members order by zip",
+    "id": "string-pad",
+    "analysis": "先把数值 CAST 为文本，再用 LPAD(..., 5, '0') 从左侧补齐。超过目标长度时 LPAD 会截断，因此这种写法依赖本题邮编最多五位的条件。邮编在应用中通常应使用文本类型保存。",
+    "number": 66
+  },
+  {
+    "category": "string",
+    "url": "https://pgexercises.com/questions/string/substr.html",
+    "title": "按姓氏首字母计数",
+    "question": "统计每个姓氏首字母对应的会员人数，按字母排序，不需要输出人数为 0 的字母。",
+    "answer": "select substr (mems.surname,1,1) as letter, count(*) as count \n    from cd.members mems\n    group by letter\n    order by letter",
+    "id": "string-substr",
+    "analysis": "SUBSTR(surname, 1, 1) 提取第一个字符，按这个结果分组后 COUNT(*)。官网使用从 1 开始的字符串位置。",
+    "number": 67
+  },
+  {
+    "category": "string",
+    "url": "https://pgexercises.com/questions/string/translate.html",
+    "title": "清理电话号码",
+    "question": "列出会员编号与清理后的电话，删除号码里的连字符、左右括号和空格，按会员编号排序。",
+    "answer": "select memid, translate(telephone, '-() ', '') as telephone\n    from cd.members\n    order by memid;",
+    "id": "string-translate",
+    "analysis": "TRANSLATE(telephone, '-() ', '') 将这些字符删除。也可使用带 g 标志的 REGEXP_REPLACE 删除全部匹配字符，省略 g 时通常只替换第一次匹配。",
+    "number": 68
+  },
+  {
+    "category": "recursive",
+    "url": "https://pgexercises.com/questions/recursive/getupward.html",
+    "title": "向上查找推荐链",
+    "question": "从 27 号会员出发，依次找到推荐他的人、推荐该推荐人的人，直到链条结束。返回推荐人的编号、名、姓，按编号降序排列。",
+    "answer": "with recursive recommenders(recommender) as (\n    select recommendedby from cd.members where memid = 27\n    union all\n    select mems.recommendedby\n        from recommenders recs\n        inner join cd.members mems\n            on mems.memid = recs.recommender\n)\nselect recs.recommender, mems.firstname, mems.surname\n    from recommenders recs\n    inner join cd.members mems\n        on recs.recommender = mems.memid\norder by memid desc",
+    "id": "recursive-getupward",
+    "analysis": "递归 CTE 的初始部分取 27 号会员的 recommendedby，递归部分继续寻找上一层推荐人。每轮使用上一轮找到的编号，没有新行时停止，最后连接会员表补充姓名。",
+    "number": 69
+  },
+  {
+    "category": "recursive",
+    "url": "https://pgexercises.com/questions/recursive/getdownward.html",
+    "title": "向下查找推荐链",
+    "question": "从 1 号会员出发，找出他推荐的会员，以及这些会员继续推荐的人。返回编号、名、姓，按编号升序。",
+    "answer": "with recursive recommendeds(memid) as (\n    select memid from cd.members where recommendedby = 1\n    union all\n    select mems.memid\n        from recommendeds recs\n        inner join cd.members mems\n            on mems.recommendedby = recs.memid\n)\nselect recs.memid, mems.firstname, mems.surname\n    from recommendeds recs\n    inner join cd.members mems\n        on recs.memid = mems.memid\norder by memid",
+    "id": "recursive-getdownward",
+    "analysis": "初始部分找 recommendedby = 1 的会员，递归部分找 recommendedby 等于上一轮会员编号的人。向下查询一次可能产生多个分支，因此每轮可以返回多行。",
+    "number": 70
+  },
+  {
+    "category": "recursive",
+    "url": "https://pgexercises.com/questions/recursive/getupwardall.html",
+    "title": "为任意会员构造推荐链",
+    "question": "编写通用 CTE，可通过 SELECT recommender FROM recommenders WHERE member = x 查询任意会员的上级推荐链。用 12 号和 22 号会员演示，按 member 升序、recommender 降序输出。",
+    "answer": "with recursive recommenders(recommender, member) as (\n    select recommendedby, memid\n        from cd.members\n    union all\n    select mems.recommendedby, recs.member\n        from recommenders recs\n        inner join cd.members mems\n            on mems.memid = recs.recommender\n)\nselect recs.member member, recs.recommender, mems.firstname, mems.surname\n    from recommenders recs\n    inner join cd.members mems        \n        on recs.recommender = mems.memid\n    where recs.member = 22 or recs.member = 12\norder by recs.member asc, recs.recommender desc",
+    "id": "recursive-getupwardall",
+    "analysis": "CTE 同时保存起始会员 member 和当前推荐人 recommender。递归时固定 member，只向上推进 recommender。最终可以按起始会员筛选。官网示例还连接会员表输出推荐人的名和姓，这里保留这些辅助列。递归数据若可能有环，实际应用需要增加环检测。",
+    "number": 71
+  }
+]

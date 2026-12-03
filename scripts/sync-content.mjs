@@ -121,8 +121,10 @@ export function markdownHeadingSlug(title) {
 }
 
 export async function syncContent() {
-  const files = (await readdir(path.join(root, 'docs'))).filter(file => /^\d{2}.*\.md$/.test(file)).sort();
-  if (files.length !== chapters.length || files.some((file, i) => Number(file.slice(0, 2)) !== chapters[i].id)) {
+  const available = (await readdir(path.join(root, 'docs'))).filter(file => /^\d{2}.*\.md$/.test(file));
+  const explicit = new Set(chapters.filter(c => c.source).map(c => path.basename(c.source)));
+  const files = chapters.map(chapter => chapter.source ? path.basename(chapter.source) : available.find(file => !explicit.has(file) && Number(file.slice(0, 2)) === chapter.id));
+  if (files.length !== chapters.length || files.some(file => !file || !available.includes(file)) || new Set(files).size !== available.length) {
     throw new Error('Update scripts/catalog.mjs when adding or renumbering chapters.');
   }
   const renderer = await createMarkdownRenderer(site);

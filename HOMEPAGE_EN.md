@@ -4,6 +4,8 @@ Practical learning notes on AI agents, RAG, large language models, and computer 
 
 [Start reading: Agent Fundamentals and Beyond](/notes/agent)　·　[Browse all topics](/catalog)　·　[简体中文](/)　·　[GitHub repository](https://github.com/agent-for-dummys/Agent-For-Dummies)
 
+[Programming Practice](/practice)　·　[SQL Exercises](/practice?course=development&task=sql-external)
+
 ## About These Notes
 
 These notes collect personal learning and project experience across agent applications, LLM fundamentals, machine learning, software engineering, and multimodal evaluation. They are intended for both structured study and quick reference.
@@ -42,6 +44,10 @@ You can also use the search box in the navigation bar to find a topic or term.
 | 14 | [Hermes Agent](/notes/hermes) | Agent Loop, context, memory, Gateway, and scheduled tasks. |
 | 15 | [NLP Fundamentals](/notes/nlp) | Word vectors, neural networks, RNNs, machine translation, and pretraining. |
 | 16 | [Agent Evaluation](/notes/agent-evaluation) | Evaluation datasets, traces, rubrics, metrics, and an interactive error diagnosis walkthrough. |
+| 17 | [Linux](/notes/linux) | Terminal commands, files, permissions, pipes, and troubleshooting. |
+| 18 | [Git](/notes/git) | Commits, remotes, branches, and merge conflicts. |
+| 19 | [Docker](/notes/docker) | Images, containers, Dockerfiles, volumes, and Docker Compose. |
+| 20 | [Databases and SQL](/notes/sql) | Database fundamentals, SQL syntax, joins, aggregation, and exercises with Chinese explanations. |
 
 [Browse the complete documentation catalog →](/catalog)
 

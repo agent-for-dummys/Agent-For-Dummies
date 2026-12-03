@@ -7,7 +7,7 @@ export const groups = [
   { title: 'Agent 应用', key: 'agent', ids: [1, 2, 3, 13, 14, 16] },
   { title: '模型基础', key: 'models', ids: [4, 5, 6, 7, 8, 15] },
   { title: '工程基础', key: 'engineering', ids: [9, 10, 11] },
-  { title: '开发基础', key: 'development', ids: [17, 18, 19] },
+  { title: '开发基础', key: 'development', ids: [17, 18, 19, 20] },
   { title: '多模态', key: 'multimodal', ids: [12] }
 ];
 
@@ -30,5 +30,6 @@ export const chapters = [
   { id: 16, slug: 'agent-evaluation', title: 'Agent 评测' },
   { id: 17, slug: 'linux', title: 'Linux' },
   { id: 18, slug: 'git', title: 'Git' },
-  { id: 19, slug: 'docker', title: 'Docker' }
+  { id: 19, slug: 'docker', title: 'Docker' },
+  { id: 20, slug: 'sql', title: '数据库与 SQL', source: 'docs/20-开发基础之数据库与SQL.md' }
 ].map(chapter => ({ ...chapter, group: groups.find(group => group.ids.includes(chapter.id)).title, link: `/notes/${chapter.slug}`, children: supplements.filter(note => note.parentId === chapter.id) }));

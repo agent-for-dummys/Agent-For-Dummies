@@ -1,0 +1,14 @@
+SQL exercise translations and adaptations
+
+Original: PostgreSQL Exercises by Alisdair Owens
+https://pgexercises.com/
+https://pgexercises.com/about.html
+Original and adapted exercise content: CC BY-SA 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+questions.json contains Chinese translations of the questions, original SQL
+answers, and condensed Chinese adaptations of the explanations. Selected SQL
+answers have ordering, type, or boundary corrections documented in analysis.
+The corresponding translated exercise material in docs/20-开发基础之数据库与SQL.md
+uses the same license. This notice does not change the license of unrelated
+original repository notes or application code.

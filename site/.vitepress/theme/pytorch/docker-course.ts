@@ -58,8 +58,8 @@ export const developmentMap: CourseMap = {
   sections: [{
     id: 'docker',
     title: 'Docker',
-    x: 340,
-    y: 76,
+    x: 680,
+    y: 110,
     items: dockerTasks.map(({id, title, search}) => ({id, title, search})),
     tasks: dockerTasks.map(({id}) => id),
     entry: dockerTasks[0].id,
@@ -75,10 +75,14 @@ export const developmentMap: CourseMap = {
     id: 'linux',
     title: 'Linux',
     x: 0,
-    y: 152,
+    y: 220,
     items: foundationTasks.filter(task=>task.subject==='linux'),
     tasks: foundationTasks.filter(task=>task.subject==='linux').map(task=>task.id),
     entry: 'linux-files',
+  }, {
+    id: 'sql', title: 'SQL', x: 340, y: 220,
+    items: [{id: 'sql-external', title: 'PostgreSQL Exercises 官网练习', search: 'SQL 数据库'}],
+    tasks: [], entry: 'sql-external', externalUrl: 'https://pgexercises.com/',
   }],
-  edges: [['git', 'docker'], ['linux', 'docker']],
+  edges: [['git', 'docker'], ['linux', 'sql'], ['sql', 'docker']],
 };

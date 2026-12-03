@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="title desc">
+  <title id="title">SQL 与数据库</title>
+  <desc id="desc">用户或应用程序发送 SQL，数据库管理系统读取或修改数据库中的数据，再返回执行结果。图中的会员、设施和预订表用于展示数据库内的数据表。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#2386b8" stroke-width="1.5"/></marker></defs>
+  <rect width="960" height="410" rx="18" fill="#f5faff"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203d53">
+    <text x="32" y="43" font-size="22" font-weight="600">SQL 与数据库</text>
+    <rect x="32" y="78" width="290" height="300" rx="12" fill="#fff" stroke="#c4dcea"/>
+    <text x="54" y="114" font-size="21" font-weight="600">用户 / 应用程序</text>
+    <text x="54" y="156" font-size="19">查询或修改数据</text>
+    <rect x="52" y="182" width="250" height="64" rx="7" fill="#edf6fd"/>
+    <text x="68" y="208" font-size="17">通过数据库客户端</text>
+    <text x="68" y="232" font-size="17">编写并发送 SQL</text>
+    <text x="54" y="303" font-size="19" font-weight="600">收到执行结果</text>
+    <text x="54" y="337" font-size="18">查询数据或操作完成情况</text>
+    <path d="M334 204H501" stroke="#2386b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="416" y="188" text-anchor="middle" font-size="20" fill="#137aa9">SQL 语句</text>
+    <path d="M501 303H334" stroke="#2386b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="416" y="336" text-anchor="middle" font-size="18" fill="#137aa9">返回结果</text>
+    <rect x="518" y="78" width="410" height="300" rx="12" fill="#fff" stroke="#c4dcea"/>
+    <text x="542" y="114" font-size="23" font-weight="600">数据库管理系统</text>
+    <text x="542" y="146" font-size="18">执行 SQL，读取或修改数据</text>
+    <rect x="540" y="174" width="366" height="180" rx="10" fill="#edf6fd" stroke="#d4e7f2"/>
+    <text x="560" y="206" font-size="20" font-weight="600">数据库</text>
+    <g font-size="18"><text x="562" y="246">会员表</text><text x="675" y="246">设施表</text><text x="790" y="246">预订表</text></g>
+    <g fill="none" stroke="#90b7ce" stroke-width="1.5"><rect x="560" y="260" width="90" height="63" rx="4"/><path d="M560 281H650M560 302H650M590 260V323"/><rect x="674" y="260" width="90" height="63" rx="4"/><path d="M674 281H764M674 302H764M704 260V323"/><rect x="788" y="260" width="90" height="63" rx="4"/><path d="M788 281H878M788 302H878M818 260V323"/></g>
+  </g>
+</svg>
