@@ -725,6 +725,15 @@ body {
   margin: 15px 0;
 }
 
+.java-note .vp-doc img {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 24px auto;
+  object-fit: contain;
+}
+
 .vp-doc div[class*='language-'] {
   border: 1px solid var(--vp-c-divider);
   border-radius: 9px;

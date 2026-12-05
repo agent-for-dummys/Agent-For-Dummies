@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title description">
+  <title id="title">this.name 与 name 参数</title>
+  <desc id="description">this.name 表示当前对象的 name 属性，等号右侧的 name 表示构造方法接收到的参数。赋值语句将参数的值保存到当前对象的属性中。</desc>
+  <style>
+    .label { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 32px; text-anchor: middle; }
+    .code { font-family: Consolas, "Cascadia Code", monospace; font-size: 48px; }
+    .guide { fill: none; stroke-width: 3; }
+  </style>
+  <rect x="10" y="10" width="1080" height="340" rx="20" fill="#ffffff" stroke="#e4e7eb"/>
+  <rect x="140" y="128" width="820" height="110" rx="16" fill="#f5f5f6"/>
+  <text class="label" x="280" y="72" fill="#4185ff">对象自己的属性</text>
+  <path class="guide" d="M280 94H385V128" stroke="#4185ff"/>
+  <g class="code">
+    <text x="230" y="197" fill="#4185ff">this.name</text>
+    <text x="555" y="197" fill="#202124">=</text>
+    <text x="650" y="197" fill="#0ca647">name;</text>
+  </g>
+  <path class="guide" d="M720 238V275" stroke="#0ca647"/>
+  <text class="label" x="720" y="318" fill="#0ca647">外部传入的参数</text>
+</svg>

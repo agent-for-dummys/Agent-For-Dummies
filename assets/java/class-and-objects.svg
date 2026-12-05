@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title description">
+  <title id="title">Student 类与三个学生对象</title>
+  <desc id="description">Student 类定义 name、age、score 属性和 introduce 方法。由这个类创建的三个对象分别为 s1 小明，21 岁，90 分；s2 小红，20 岁，98 分；s3 小李，22 岁，85 分。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #202124; text-anchor: middle; }
+    .title { font-size: 34px; font-weight: 600; }
+    .label { font-size: 22px; }
+    .object { font-size: 22px; font-weight: 600; }
+    .value { font-size: 21px; }
+    .card { fill: #ffffff; stroke: #e4e7eb; }
+    .divider { stroke: #e4e7eb; }
+    .connector { fill: none; stroke: #85878a; stroke-width: 4; }
+    .person { fill: none; stroke: #4185ff; stroke-width: 3; stroke-linecap: round; }
+  </style>
+  <rect class="card" x="8" y="8" width="1184" height="664" rx="20"/>
+  <rect class="card" x="28" y="28" width="1144" height="208" rx="14"/>
+  <text class="title" x="600" y="86">Student 类</text>
+  <path class="divider" d="M48 110H1152"/>
+  <text class="label" x="600" y="156">属性：name、age、score</text>
+  <text class="label" x="600" y="200">方法：introduce()</text>
+
+  <path class="connector" d="M600 250V382M212 382V304H988V382"/>
+  <path class="connector" d="M196 364L212 382L228 364M584 364L600 382L616 364M972 364L988 382L1004 364"/>
+
+  <g>
+    <rect class="card" x="28" y="410" width="368" height="242" rx="13"/>
+    <circle class="person" cx="212" cy="436" r="6"/>
+    <path class="person" d="M200 459C200 443 224 443 224 459"/>
+    <text class="object" x="212" y="492">对象 s1</text>
+    <path class="divider" d="M44 516H380"/>
+    <text class="value" x="212" y="554">姓名：小明</text>
+    <text class="value" x="212" y="592">年龄：21</text>
+    <text class="value" x="212" y="630">成绩：90</text>
+  </g>
+  <g>
+    <rect class="card" x="416" y="410" width="368" height="242" rx="13"/>
+    <circle class="person" cx="600" cy="436" r="6"/>
+    <path class="person" d="M588 459C588 443 612 443 612 459"/>
+    <text class="object" x="600" y="492">对象 s2</text>
+    <path class="divider" d="M432 516H768"/>
+    <text class="value" x="600" y="554">姓名：小红</text>
+    <text class="value" x="600" y="592">年龄：20</text>
+    <text class="value" x="600" y="630">成绩：98</text>
+  </g>
+  <g>
+    <rect class="card" x="804" y="410" width="368" height="242" rx="13"/>
+    <circle class="person" cx="988" cy="436" r="6"/>
+    <path class="person" d="M976 459C976 443 1000 443 1000 459"/>
+    <text class="object" x="988" y="492">对象 s3</text>
+    <path class="divider" d="M820 516H1156"/>
+    <text class="value" x="988" y="554">姓名：小李</text>
+    <text class="value" x="988" y="592">年龄：22</text>
+    <text class="value" x="988" y="630">成绩：85</text>
+  </g>
+</svg>

@@ -151,6 +151,7 @@ export async function syncContent() {
       description: `${chapter.group} · ${chapter.title}学习笔记`,
       chapter: String(chapter.id).padStart(2, '0'),
       category: chapter.group,
+      ...(chapter.slug === 'java' ? { pageClass: 'java-note' } : {}),
       source: `docs/${files[i]}`,
       prev: i ? { text: chapters[i - 1].title, link: chapters[i - 1].link } : { text: '首页', link: '/' },
       next: i < chapters.length - 1 ? { text: chapters[i + 1].title, link: chapters[i + 1].link } : false

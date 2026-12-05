@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" role="img" aria-labelledby="title description">
+  <title id="title">Java 嵌套类的四种形式</title>
+  <desc id="description">外部类 Outer 中定义成员内部类 Inner 和静态嵌套类 Nested，外部类的方法 method 中定义局部内部类 Local，并创建匿名内部类对象。</desc>
+  <style>
+    .label { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 22px; font-weight: 600; fill: #202124; }
+    .code { font-family: Consolas, "Cascadia Code", monospace; font-size: 20px; fill: #202124; }
+    .frame { fill: #ffffff; stroke: #e4e7eb; }
+  </style>
+  <rect class="frame" x="12" y="12" width="1056" height="596" rx="20"/>
+  <rect class="frame" x="28" y="28" width="1024" height="564" rx="14"/>
+  <text class="label" x="48" y="64">外部类 Outer</text>
+  <rect class="frame" x="48" y="82" width="984" height="94" rx="12"/>
+  <text class="label" x="64" y="116">① 成员内部类</text>
+  <rect x="64" y="133" width="238" height="27" rx="4" fill="#f5f5f6"/>
+  <text class="code" x="70" y="153">class Inner { ... }</text>
+  <rect class="frame" x="48" y="188" width="984" height="94" rx="12"/>
+  <text class="label" x="64" y="222">② 静态嵌套类</text>
+  <rect x="64" y="239" width="332" height="27" rx="4" fill="#f5f5f6"/>
+  <text class="code" x="70" y="259">static class Nested { ... }</text>
+  <rect class="frame" x="48" y="294" width="984" height="282" rx="12"/>
+  <text class="label" x="64" y="329">外部类的方法 method()</text>
+  <rect x="64" y="348" width="952" height="94" rx="11" fill="#f5f5f6"/>
+  <text class="label" x="80" y="382">③ 局部内部类</text>
+  <text class="code" x="86" y="420">class Local { ... }</text>
+  <rect x="64" y="454" width="952" height="104" rx="11" fill="#f5f5f6"/>
+  <text class="label" x="80" y="489">④ 匿名内部类</text>
+  <text class="code" x="86" y="530">new Runnable() { ... }</text>
+</svg>

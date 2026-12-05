@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+  <title id="title">Java 程序的包、类、方法与语句</title>
+  <desc id="description">从外到内依次为 day01 包、Main 类、main 方法，以及输出 Hello 的 System.out.println 语句。</desc>
+  <style>
+    .label { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 22px; font-weight: 600; }
+    .code { font-family: Consolas, "Cascadia Code", monospace; font-size: 21px; fill: #24292f; }
+  </style>
+  <rect x="12" y="12" width="1176" height="396" rx="20" fill="#ffffff" stroke="#e4e7eb"/>
+  <rect x="32" y="32" width="1136" height="356" rx="14" fill="#f4f5f7" stroke="#96a6bc"/>
+  <text class="label" x="52" y="80" fill="#666b73">Package（包）：day01</text>
+  <rect x="52" y="100" width="1096" height="268" rx="13" fill="#e9eff9" stroke="#4389ff"/>
+  <text class="label" x="72" y="148" fill="#347cf0">Class（类）：Main</text>
+  <rect x="72" y="168" width="1056" height="180" rx="13" fill="#eae5f6" stroke="#a55bff"/>
+  <text class="label" x="92" y="216" fill="#a04cff">Method（方法）：main</text>
+  <rect x="92" y="236" width="1016" height="92" rx="12" fill="#dce9e4" stroke="#13ac59"/>
+  <text class="label" x="112" y="274" fill="#0aa84d">Statement（语句）</text>
+  <rect x="112" y="286" width="342" height="28" rx="5" fill="#f4f6f8"/>
+  <text class="code" x="120" y="307">System.out.println("Hello");</text>
+</svg>

@@ -12,6 +12,7 @@ import { pytorchContent } from '../../scripts/pytorch-content.mjs';
 
 import { dockerPractice } from '../../scripts/docker-practice.mjs';
 import { dockerPracticeCards } from '../../scripts/docker-practice-card.mjs';
+import { javaMethodsDemo } from '../../scripts/java-methods-demo.mjs';
 
 const base = process.env.SITE_BASE || '/';
 
@@ -39,6 +40,7 @@ export default defineConfig({
       md.use(agentEvaluation);
       md.use(pytorchLab);
       md.use(dockerPracticeCards);
+      md.use(javaMethodsDemo);
     }
   },
   themeConfig: {

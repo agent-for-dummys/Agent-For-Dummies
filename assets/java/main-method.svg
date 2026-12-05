@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title description">
+  <title id="title">Java main 方法声明的组成</title>
+  <desc id="description">public 表示访问权限，static 表示静态方法，void 表示不返回值，main 是方法名，String 数组 args 接收命令行参数。</desc>
+  <style>
+    .label { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 28px; }
+    .code { font-family: Consolas, "Cascadia Code", monospace; font-size: 34px; }
+    .guide { fill: none; stroke-width: 3; }
+  </style>
+  <rect x="10" y="10" width="1080" height="340" rx="18" fill="#ffffff" stroke="#e4e7eb"/>
+  <rect x="36" y="140" width="1028" height="90" rx="15" fill="#f4f4f5"/>
+  <g class="code">
+    <text x="54" y="196" fill="#dd7900">public</text>
+    <text x="208" y="196" fill="#2e66f2">static</text>
+    <text x="362" y="196" fill="#9b3fff">void</text>
+    <text x="474" y="196" fill="#0cad4d">main</text>
+    <text x="570" y="196" fill="#64748b">(String[] args)</text>
+  </g>
+  <path class="guide" d="M114 156V98H78" stroke="#dd7900"/>
+  <text class="label" x="54" y="76" fill="#dd7900">访问权限</text>
+  <path class="guide" d="M402 156V98" stroke="#9b3fff"/>
+  <text class="label" x="402" y="76" text-anchor="middle" fill="#9b3fff">返回类型</text>
+  <path class="guide" d="M710 156V98" stroke="#64748b"/>
+  <text class="label" x="710" y="76" text-anchor="middle" fill="#24292f">方法参数</text>
+  <path class="guide" d="M268 222V275" stroke="#2e66f2"/>
+  <text class="label" x="268" y="318" text-anchor="middle" fill="#2e66f2">静态方法</text>
+  <path class="guide" d="M514 222V275" stroke="#0cad4d"/>
+  <text class="label" x="514" y="318" text-anchor="middle" fill="#0cad4d">方法名</text>
+</svg>

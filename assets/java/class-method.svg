@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" role="img" aria-labelledby="title description">
+  <title id="title">Java 类方法声明的组成</title>
+  <desc id="description">public 表示访问权限，static 是静态修饰符，int 是返回类型，add 是方法名，int a 和 int b 是参数列表。</desc>
+  <style>
+    .label { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 30px; text-anchor: middle; }
+    .code { font-family: Consolas, "Cascadia Code", monospace; font-size: 38px; }
+    .guide { fill: none; stroke: #999999; stroke-width: 3; }
+  </style>
+  <rect width="1100" height="340" fill="#ffffff"/>
+  <rect x="16" y="108" width="1068" height="100" rx="15" fill="#f5f5f6"/>
+  <text class="label" x="114" y="52" fill="#dd7900">访问权限</text>
+  <path class="guide" d="M114 72V108"/>
+  <text class="label" x="450" y="52" fill="#9b3fff">返回类型</text>
+  <path class="guide" d="M450 72V108"/>
+  <text class="label" x="778" y="52" fill="#202124">参数列表</text>
+  <path class="guide" d="M778 72V108"/>
+  <g class="code">
+    <text x="54" y="174" fill="#dd7900">public</text>
+    <text x="238" y="174" fill="#2e66f2">static</text>
+    <text x="420" y="174" fill="#9b3fff">int</text>
+    <text x="522" y="174" fill="#0cad4d">add</text>
+    <text x="622" y="174" fill="#64748b">(int a, int b)</text>
+  </g>
+  <path class="guide" d="M300 208V260"/>
+  <text class="label" x="300" y="307" fill="#2e66f2">静态修饰符</text>
+  <path class="guide" d="M554 208V260"/>
+  <text class="label" x="554" y="307" fill="#0cad4d">方法名</text>
+</svg>

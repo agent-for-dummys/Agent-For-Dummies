@@ -12,6 +12,8 @@ export default {
   Layout,
   enhanceApp({ app, router }) {
     app.component('AlgorithmWalkthrough', AlgorithmWalkthrough);
+    app.component('JavaMethodsDemo', defineAsyncComponent(() => import('./java/JavaMethodsDemo.vue')));
+    app.component('JavaConstructionDemo', defineAsyncComponent(() => import('./java/JavaConstructionDemo.vue')));
     app.component('SqlPracticeCard', defineAsyncComponent(() => import('./SqlPracticeCard.vue')));
     app.component('DockerPracticeCard', defineAsyncComponent(() => import('./DockerPracticeCard.vue')));
     app.component('AgentEvaluationDemo', defineAsyncComponent(() => import('./evaluation/AgentEvaluationDemo.vue')));
