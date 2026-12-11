@@ -13,6 +13,7 @@ import { pytorchContent } from '../../scripts/pytorch-content.mjs';
 import { dockerPractice } from '../../scripts/docker-practice.mjs';
 import { dockerPracticeCards } from '../../scripts/docker-practice-card.mjs';
 import { javaMethodsDemo } from '../../scripts/java-methods-demo.mjs';
+import { mavenDirectory } from '../../scripts/maven-directory.mjs';
 
 const base = process.env.SITE_BASE || '/';
 
@@ -41,6 +42,7 @@ export default defineConfig({
       md.use(pytorchLab);
       md.use(dockerPracticeCards);
       md.use(javaMethodsDemo);
+      md.use(mavenDirectory);
     }
   },
   themeConfig: {

@@ -49,6 +49,7 @@
 | 19 | [Docker](/notes/docker) | 镜像、容器、Dockerfile、数据卷与 Docker Compose。 |
 | 20 | [数据库与 SQL](/notes/sql) | 数据库基础、SQL 语法与练习题 |
 | 21 | [Java 基础](/notes/java) | 程序结构、数据类型、流程控制与面向对象。 |
+| 22 | [Maven](/notes/maven) | 项目结构、常用命令、依赖管理与 Nexus 私服。 |
 
 [查看完整文档目录 →](/catalog)
 

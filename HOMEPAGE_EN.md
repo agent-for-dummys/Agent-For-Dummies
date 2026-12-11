@@ -49,6 +49,7 @@ You can also use the search box in the navigation bar to find a topic or term.
 | 19 | [Docker](/notes/docker) | Images, containers, Dockerfiles, volumes, and Docker Compose. |
 | 20 | [Databases and SQL](/notes/sql) | Database fundamentals, SQL syntax, joins, aggregation, and exercises with Chinese explanations. |
 | 21 | [Java Fundamentals](/notes/java) | Program structure, data types, control flow, and object-oriented programming. |
+| 22 | [Maven](/notes/maven) | Project layout, common commands, dependency management, and Nexus repositories. |
 
 [Browse the complete documentation catalog →](/catalog)
 

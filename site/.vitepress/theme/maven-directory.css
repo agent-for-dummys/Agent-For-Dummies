@@ -1,0 +1,129 @@
+.vp-doc .maven-directory {
+  margin: 20px 0 28px;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.vp-doc .maven-directory details,
+.vp-doc .maven-directory li {
+  margin: 0;
+  padding: 0;
+}
+
+.vp-doc .maven-directory ul {
+  margin: 0 0 0 17px;
+  padding: 0 0 0 17px;
+  border-left: 1px solid var(--vp-c-divider);
+  list-style: none;
+}
+
+.vp-doc .maven-directory > details > ul {
+  margin-top: 6px;
+}
+
+.vp-doc .maven-directory summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: background-color .15s;
+}
+
+.vp-doc .maven-directory summary::-webkit-details-marker {
+  display: none;
+}
+
+.vp-doc .maven-directory summary::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-right: 9px;
+  flex: 0 0 auto;
+  border-top: 1.5px solid var(--vp-c-text-3);
+  border-right: 1.5px solid var(--vp-c-text-3);
+  transform: rotate(45deg);
+  transition: transform .15s;
+}
+
+.vp-doc .maven-directory details[open] > summary::before {
+  transform: rotate(135deg);
+}
+
+.vp-doc .maven-directory summary:hover,
+.vp-doc .maven-directory > details > summary {
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .maven-directory summary:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.vp-doc .maven-directory summary code {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.vp-doc .maven-directory summary code::before {
+  content: '';
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  background: #3689c9;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8h18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.vp-doc .maven-directory > details > summary code {
+  font-weight: 600;
+}
+
+.vp-doc .maven-directory > details > ul > li:last-child summary code::before {
+  background: var(--vp-c-text-3);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H5v18h14V8l-5-5H8Zm6 0v6h5M9 13l-2 2 2 2m6-4 2 2-2 2'/%3E%3C/svg%3E");
+}
+
+.vp-doc .maven-directory p {
+  margin: 2px 8px 9px 39px;
+  padding: 7px 12px;
+  border-left: 2px solid var(--vp-c-border);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.vp-doc .maven-directory p code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .maven-directory { padding: 10px 6px; }
+  .vp-doc .maven-directory ul { margin-left: 12px; padding-left: 10px; }
+  .vp-doc .maven-directory summary { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .maven-directory summary,
+  .vp-doc .maven-directory summary::before { transition: none; }
+}

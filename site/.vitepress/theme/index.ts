@@ -4,6 +4,7 @@ import AlgorithmWalkthrough from './algorithms/AlgorithmWalkthrough.vue';
 import type { Theme } from 'vitepress';
 import { defineAsyncComponent } from 'vue';
 import './style.css';
+import './maven-directory.css';
 import './pytorch/fonts.css';
 import { prepareLearningPage } from './pytorch/editor-runtime';
 
